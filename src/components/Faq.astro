@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { faq } from '../data/site';
+const { limit, openFirst = true } = Astro.props as { limit?: number; openFirst?: boolean };
+const items = limit ? faq.slice(0, limit) : faq;
+---
+<div class="faq">
+  {items.map((f, i) => (
+    <details open={openFirst && i === 0}>
+      <summary><span>{f.q}</span><Icon name="plus" /></summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</div>

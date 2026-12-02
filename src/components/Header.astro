@@ -1,0 +1,19 @@
+---
+import { nav, site } from '../data/site';
+const { path } = Astro.props as { path: string };
+const isCurrent = (href: string) => !href.includes('#') && href === path;
+---
+<header class="site-header container">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">
+      <span class="brand-name">Sadama 26</span>
+      <span class="brand-place">Haapsalu · Estonia</span>
+    </a>
+    <ul class="nav-links">
+      {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href={site.bookingUrl} rel="noopener">Check dates</a>
+    </div>
+  </nav>
+</header>

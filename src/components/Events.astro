@@ -1,0 +1,16 @@
+---
+import { events } from '../data/site';
+---
+<ul class="events grid-auto">
+  {events.items.map((e) => (
+    <li class="card event">
+      {e.date
+        ? <time class={`badge tint-${e.tint}`} datetime={e.date}><b>{e.badgeTop}</b><span>{e.badgeBottom}</span></time>
+        : <span class={`badge tint-${e.tint}`}><b>{e.badgeTop}</b><span>{e.badgeBottom}</span></span>}
+      <div>
+        <p class="h4">{e.title}</p>
+        <p class="small muted" style="margin-top:6px">{e.where}</p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Events from '../components/Events.astro';
+import { events, site } from '../data/site';
+---
+<Base
+  title="What’s on in Haapsalu, winter 2026 to summer 2027 | Sadama 26"
+  description="Events in Haapsalu from December 2026 to August 2027: Christmas concerts, exhibitions, the Early Music Festival, Augustibluus and the White Lady Festival."
+  path="/whats-on"
+  breadcrumbs={[{ name: 'Sadama 26', path: '/' }, { name: 'What’s on', path: '/whats-on' }]}
+>
+  <section class="container" style="padding-top:56px" aria-labelledby="h1">
+    <ol class="crumbs inset" aria-label="Breadcrumb"><li><a href="/">Sadama 26</a></li><li aria-hidden="true">/</li><li aria-current="page">What’s on</li></ol>
+    <div class="stack inset" style="max-width:900px;gap:20px;padding-bottom:40px">
+      <h1 id="h1" class="h1" style="font-size:clamp(44px,5.4vw,76px)">What’s on in Haapsalu</h1>
+      <p class="lead">Concerts, exhibitions and festivals from this winter to next summer.</p>
+    </div>
+    <Events />
+  </section>
+  <section class="section container" aria-labelledby="h-year">
+    <div class="band">
+      <h2 id="h-year" class="h2" style="margin-bottom:40px">Through the year</h2>
+      <div class="grid-auto" style="--min:220px;--gap:0 28px">
+        {events.seasons.map((s) => (
+          <div style="border-top:1px solid rgba(255,255,255,.35);padding:20px 0 24px">
+            <p class="soft" style="font-size:14px;font-weight:700">{s.when}</p>
+            <p style="font-size:22px;margin-top:8px">{s.title}</p>
+            <p class="soft small" style="margin-top:8px">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section container" style="padding-bottom:24px">
+    <div class="panel row" style="align-items:center;justify-content:space-between">
+      <p class="h3" style="flex:1 1 420px">Coming for a festival? Book early — Haapsalu is small and summer weekends fill up.</p>
+      <a class="btn btn-primary" href={site.bookingUrl} rel="noopener">Check dates on Airbnb</a>
+    </div>
+  </section>
+</Base>

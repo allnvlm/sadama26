@@ -1,0 +1,7 @@
+# Real 301s for Netlify / Cloudflare Pages (old haapsalu.valm.pro URLs)
+/blog/driving-to-haapsalu-parking  /getting-here  301!
+/blog/*  /haapsalu  301!
+/blog  /haapsalu  301!
+# Old DE/FI pages, until new translations exist
+/de/*  /  302
+/fi/*  /  302
