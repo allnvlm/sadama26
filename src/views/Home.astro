@@ -1,0 +1,239 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Events from '../components/Events.astro';
+import { site, listing } from '../data/site';
+import { websiteSchema, vacationRentalSchema, faqSchema } from '../data/schema';
+import { t, num, pathFor, alternatesFor, type Lang } from '../i18n';
+import { keepUnits } from '../i18n/text';
+
+import bedroom from '../assets/photos/bedroom-sea-view.jpg';
+import sunrise from '../assets/photos/sunrise-over-bay.jpg';
+import sofa from '../assets/photos/living-room-sofa.jpg';
+import balconySunrise from '../assets/photos/balcony-sunrise-chair.jpg';
+import terrace from '../assets/photos/terrace-evening.jpg';
+import shower from '../assets/photos/shower-sea-window.jpg';
+import castle from '../assets/photos/haapsalu-castle.jpg';
+import golden from '../assets/photos/terrace-golden-hour.jpg';
+import tv from '../assets/photos/living-room-tv.jpg';
+import kitchen from '../assets/photos/kitchen.jpg';
+import bedroomDay from '../assets/photos/bedroom-daylight.jpg';
+import desk from '../assets/photos/desk-by-window.jpg';
+import exterior from '../assets/photos/building-exterior.jpg';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const h = c.home;
+
+// Stable JPEG URLs for structured data (Google asks for 8+ photos of a rental).
+const schemaPhotos = await Promise.all(
+  [bedroom, balconySunrise, terrace, sofa, tv, kitchen, shower, bedroomDay, desk, exterior].map((src) => getImage({ src, width: 1600, format: 'jpg' }))
+);
+const imageUrls = schemaPhotos.map((i) => new URL(i.src, site.url).href);
+const formats: Array<'avif' | 'webp'> = ['avif', 'webp'];
+const guidePath = pathFor('haapsalu', lang);
+const routesPath = pathFor('gettingHere', lang);
+---
+<Base
+  lang={lang}
+  title={h.title}
+  description={h.description}
+  path={pathFor('home', lang)}
+  alternates={alternatesFor('home')}
+  jsonLd={[websiteSchema, vacationRentalSchema(lang, imageUrls), faqSchema(lang)]}
+>
+  <!-- HERO -->
+  <section class="hero container" aria-labelledby="h1">
+    <div class="blob blob-sky" aria-hidden="true" style="left:6%;top:260px;width:360px;height:360px"></div>
+    <div class="blob blob-sand" aria-hidden="true" style="right:4%;top:120px;width:420px;height:420px"></div>
+    <div class="hero-copy">
+      <span class="chip" style="align-self:center;height:30px;padding:0 14px;font-size:14px">{h.heroChip}</span>
+      <h1 id="h1" class="h1">{h.h1[0]}<br />{h.h1[1]}</h1>
+      <p class="lead">{h.lead}</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href={c.common.bookingUrl} rel="noopener">{c.common.checkDatesAirbnb} <Icon name="arrow" /></a>
+        <a class="btn btn-secondary" href="#apartment">{c.common.seeApartment}</a>
+      </div>
+      <p class="rating"><Icon name="star" /><strong>{num(lang, listing.rating)}</strong> · {h.ratingSuffix}</p>
+    </div>
+    <div class="hero-media">
+      <div class="collage">
+        <Picture src={bedroom} formats={formats} widths={[640, 960, 1400]} sizes="(max-width: 640px) 100vw, 66vw" alt={h.alt.bedroom} loading="eager" fetchpriority="high" />
+        <Picture src={sunrise} formats={formats} widths={[400, 700]} sizes="(max-width: 640px) 50vw, 33vw" alt={h.alt.sunrise} />
+        <Picture src={sofa} formats={formats} widths={[400, 700]} sizes="(max-width: 640px) 50vw, 33vw" alt={h.alt.sofa} />
+      </div>
+      <dl class="facts">
+        {h.facts.map((f) => <div><dt>{f.dt}</dt><dd>{f.dd}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- INTRO + NUMBERS -->
+  <section id="apartment" class="section container" aria-labelledby="h-home">
+    <div class="intro inset">
+      <div class="stack">
+        <h2 id="h-home" class="h2">{h.intro.h2}</h2>
+        <p class="muted">{h.intro.p}</p>
+      </div>
+      <div class="stats">
+        {h.stats.map((s) => <div class="stat"><p class="stat-num">{s.num}</p><p>{s.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section container features" aria-label={h.featuresLabel}>
+    <article class="feature">
+      <div class="feature-body">
+        <span class="chip tint-sand">{h.morning.chip}</span>
+        <h3 class="h3">{h.morning.h3}</h3>
+        <p>{h.morning.p}</p>
+      </div>
+      <div class="feature-media curve-left">
+        <Picture src={balconySunrise} formats={formats} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 50vw" alt={h.alt.balconySunrise} />
+      </div>
+    </article>
+    <article class="feature reverse">
+      <div class="feature-media curve-right">
+        <Picture src={terrace} formats={formats} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 50vw" alt={h.alt.terrace} />
+      </div>
+      <div class="feature-body">
+        <span class="chip tint-blue">{h.evening.chip}</span>
+        <h3 class="h3">{h.evening.h3}</h3>
+        <p>{h.evening.p}</p>
+      </div>
+    </article>
+    <article class="feature">
+      <div class="feature-body">
+        <span class="chip">{h.indoors.chip}</span>
+        <h3 class="h3">{h.indoors.h3}</h3>
+        <p>{h.indoors.p}</p>
+      </div>
+      <div class="feature-media curve-left">
+        <Picture src={shower} formats={formats} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 50vw" alt={h.alt.shower} />
+      </div>
+    </article>
+  </section>
+
+
+  <!-- A WORD IN ESTONIAN -->
+  <section class="section container" aria-labelledby="h-eha">
+    <div class="band word">
+      <div class="blob blob-sky" aria-hidden="true" style="right:-80px;top:-120px;width:420px;height:420px;opacity:.35;filter:blur(70px)"></div>
+      <div style="flex:1 1 420px">
+        <p class="eyebrow">{h.word.eyebrow}</p>
+        <p id="h-eha" class="word-big" lang="et">Eha</p>
+        <p style="margin-top:16px;font-size:20px">{h.word.gloss}</p>
+      </div>
+      <p class="soft" style="flex:0 1 440px;font-size:17px">{h.word.legend}</p>
+    </div>
+  </section>
+
+  <!-- HAAPSALU FOR TWO -->
+  <section class="section container" aria-labelledby="h-town">
+    <div class="section-head inset">
+      <div class="stack">
+        <h2 id="h-town" class="h2">{h.town.h2}</h2>
+        <p class="muted" style="max-width:640px">{h.town.p}</p>
+      </div>
+      <a class="btn btn-soft" href={guidePath}>{h.town.guideBtn} <Icon name="arrow" /></a>
+    </div>
+    <div class="town">
+      <article class="town-hero">
+        <Picture src={castle} formats={formats} widths={[700, 1100]} sizes="(max-width: 900px) 100vw, 50vw" alt={h.alt.castle} />
+        <div class="overlay">
+          <span class="chip">{h.town.castle.chip}</span>
+          <h3 class="h4" style="font-size:26px">{h.town.castle.h3}</h3>
+          <p class="small muted">{h.town.castle.p}</p>
+        </div>
+      </article>
+      <div class="town-grid grid-auto">
+        {h.town.cards.map((card) => (
+          <article class="card icon-card"><Icon name={card.icon} /><span class={card.tint ? `chip ${card.tint}` : 'chip'}>{card.chip}</span><h3 class="h4">{card.h3}</h3><p>{card.p}</p></article>
+        ))}
+      </div>
+    </div>
+    <article class="feature" style="margin-top:24px;min-height:300px">
+      <div class="feature-media curve-right" style="flex:1 1 420px;min-height:300px">
+        <video src="/video/bay-sunset.mp4" poster="/video/bay-sunset-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label={h.alt.video}></video>
+      </div>
+      <div class="feature-body" style="flex:1.4 1 520px;flex-direction:row;flex-wrap:wrap;gap:32px;justify-content:flex-start">
+        <div class="stack" style="flex:1 1 240px;gap:10px"><span class="chip tint-grey">{h.town.matsalu.chip}</span><h3 class="h4" style="font-size:24px">{h.town.matsalu.h3}</h3><p class="small">{h.town.matsalu.p}</p></div>
+        <div class="stack" style="flex:1 1 240px;gap:10px"><span class="chip tint-grey">{h.town.vormsi.chip}</span><h3 class="h4" style="font-size:24px">{h.town.vormsi.h3}</h3><p class="small">{h.town.vormsi.p}</p></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- GETTING HERE -->
+  <section class="section container" aria-labelledby="h-route">
+    <div class="section-head inset">
+      <div class="stack">
+        <h2 id="h-route" class="h2">{h.routes.h2}</h2>
+        <p class="muted" style="max-width:640px">{h.routes.p}</p>
+      </div>
+      <a class="btn btn-soft" href={routesPath}>{h.routes.allBtn} <Icon name="arrow" /></a>
+    </div>
+    <div class="grid-auto" style="--min:260px">
+      {c.routes.map((r) => (
+        <a class="card stack" href={`${routesPath}#${r.id}`} style="gap:10px;text-decoration:none;color:inherit">
+          <span class="small muted" style="font-weight:700">{r.fromLabel}</span>
+          <span class="nowrap" style="font-family:var(--font-head);font-size:52px;line-height:1">{r.total}</span>
+          <span class="small muted">{keepUnits(r.summary)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section container" aria-labelledby="h-rev">
+    <div class="panel">
+      <h2 id="h-rev" class="h2" style="text-align:center;margin-bottom:32px">{h.reviews.h2}</h2>
+      {c.reviews.map((r) => (
+        <figure class="review">
+          <blockquote>“{r.quote}”</blockquote>
+          <figcaption>{r.author}{r.note ? ` · ${r.note}` : ''} · {r.date}</figcaption>
+        </figure>
+      ))}
+      {h.reviews.note && <p class="xsmall muted" style="text-align:center;margin-top:24px">{h.reviews.note}</p>}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container" aria-labelledby="h-faq">
+    <div class="intro inset" style="gap:40px 80px">
+      <div class="stack" style="flex:1 1 320px">
+        <h2 id="h-faq" class="h2">{h.faq.h2}</h2>
+        <p class="muted">{h.faq.p}</p>
+      </div>
+      <div style="flex:2 1 560px"><Faq lang={lang} /></div>
+    </div>
+  </section>
+
+  <!-- WHAT'S ON -->
+  <section id="whats-on" class="section container" aria-labelledby="h-on">
+    <div class="section-head inset">
+      <div class="stack" style="gap:12px">
+        <h2 id="h-on" class="h2">{h.whatsOn.h2}</h2>
+      </div>
+      <a class="btn btn-soft" href={pathFor('whatsOn', lang)}>{h.whatsOn.btn}</a>
+    </div>
+    <Events lang={lang} />
+  </section>
+
+  <!-- CTA -->
+  <section class="section container" aria-labelledby="h-cta">
+    <div class="cta">
+      <Picture src={golden} formats={formats} widths={[800, 1400]} sizes="100vw" alt={h.alt.golden} />
+      <div class="cta-card">
+        <h2 id="h-cta" class="h2" style="font-size:clamp(32px,3.4vw,48px)">{h.cta.h2}</h2>
+        <p class="muted" style="font-size:17px">{h.cta.p}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={c.common.bookingUrl} rel="noopener">{c.common.checkDatesAirbnb}</a>
+          <a class="btn btn-secondary" href={routesPath}>{h.cta.planBtn}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

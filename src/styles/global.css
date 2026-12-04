@@ -98,6 +98,11 @@ h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
 .nav-links a[aria-current='page'] { color: var(--c-parnu); font-weight: 700; }
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 .nav-actions .btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
+.lang-switch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; color: var(--c-text); text-decoration: none; font-size: 15px; }
+.lang-switch:hover { background: var(--c-bg); color: var(--c-parnu); }
+.lang-code { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c-liivi); color: var(--c-parnu); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.day-plan { display: grid; grid-template-columns: max-content 1fr; gap: 18px 14px; }
+.day-time { font-weight: 700; }
 @media (max-width: 900px) {
   .nav { padding-left: 20px; }
   .nav-links { order: 3; width: 100%; gap: 2px 20px; font-size: 15px; }
@@ -105,7 +110,7 @@ h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
 
 /* Hero */
 .hero { position: relative; padding-top: 64px; }
-.hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; max-width: 980px; margin: 0 auto; }
+.hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; max-width: 1120px; margin: 0 auto; }
 .hero-copy .lead { max-width: 680px; }
 .rating { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 15px; color: var(--c-muted); }
 .rating strong { color: var(--c-text); }
@@ -188,7 +193,8 @@ h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
 .dist tr { border-top: 1px solid var(--c-line-soft); }
 .dist tr:last-child { border-bottom: 1px solid var(--c-line-soft); }
 .dist th { text-align: left; font-weight: 400; padding: 13px 16px 13px 0; }
-.dist td { text-align: right; font-weight: 700; white-space: nowrap; }
+.dist td { text-align: right; font-weight: 700; }
+.dist td span { white-space: nowrap; } /* keep "2,2 km" together; descriptions may wrap */
 .events { list-style: none; padding: 0; --min: 360px; --gap: 16px; }
 .event { display: flex; gap: 20px; align-items: flex-start; }
 .badge { flex: 0 0 76px; text-align: center; border-radius: var(--r-md); padding: 10px 0; }
@@ -224,3 +230,15 @@ h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
 .footer-cols > :first-child { flex: 2 1 320px; }
 .footer-cols nav { flex: 1 1 180px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
 .footer-cols address { font-style: normal; font-size: 15px; color: var(--c-muted); }
+
+/* Route headings on Getting here */
+.route-from { font-family: var(--font-head); font-weight: 400; font-size: 40px; line-height: 1.05; margin-top: 12px; }
+/* Very small phones (≤ 360 px): long single words, e.g. Finnish compounds, must still fit. */
+@media (max-width: 360px) {
+  .h1 { font-size: 38px !important; }
+  .route-from { font-size: 32px; }
+  .chip { white-space: normal; height: auto; min-height: 30px; padding-top: 4px; padding-bottom: 4px; }
+  .panel { padding: 22px; }
+  .dist { font-size: 15px; }
+  .dist th { padding-right: 10px; }
+}

@@ -1,5 +1,8 @@
 ---
-import { events } from '../data/site';
+import { t, type Lang } from '../i18n';
+import { keepUnits } from '../i18n/text';
+const { lang } = Astro.props as { lang: Lang };
+const { events } = t(lang);
 ---
 <ul class="events grid-auto">
   {events.items.map((e) => (
@@ -9,7 +12,7 @@ import { events } from '../data/site';
         : <span class={`badge tint-${e.tint}`}><b>{e.badgeTop}</b><span>{e.badgeBottom}</span></span>}
       <div>
         <p class="h4">{e.title}</p>
-        <p class="small muted" style="margin-top:6px">{e.where}</p>
+        <p class="small muted" style="margin-top:6px">{keepUnits(e.where)}</p>
       </div>
     </li>
   ))}

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Events from '../components/Events.astro';
+import { t, pathFor, alternatesFor, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const w = c.whatsOn;
+const homePath = pathFor('home', lang);
+const path = pathFor('whatsOn', lang);
+---
+<Base
+  lang={lang}
+  title={w.title}
+  description={w.description}
+  path={path}
+  alternates={alternatesFor('whatsOn')}
+  breadcrumbs={[{ name: 'Sadama 26', path: homePath }, { name: w.crumb, path }]}
+>
+  <section class="container" style="padding-top:56px" aria-labelledby="h1">
+    <ol class="crumbs inset" aria-label={c.common.breadcrumbLabel}><li><a href={homePath}>Sadama 26</a></li><li aria-hidden="true">/</li><li aria-current="page">{w.crumb}</li></ol>
+    <div class="stack inset" style="max-width:900px;gap:20px;padding-bottom:40px">
+      <h1 id="h1" class="h1" style="font-size:clamp(44px,5.4vw,76px)">{w.h1}</h1>
+      <p class="lead">{w.lead}</p>
+    </div>
+    <Events lang={lang} />
+  </section>
+  <section class="section container" aria-labelledby="h-year">
+    <div class="band">
+      <h2 id="h-year" class="h2" style="margin-bottom:40px">{w.yearH2}</h2>
+      <div class="grid-auto" style="--min:220px;--gap:0 28px">
+        {c.events.seasons.map((s) => (
+          <div style="border-top:1px solid rgba(255,255,255,.35);padding:20px 0 24px">
+            <p class="soft" style="font-size:14px;font-weight:700">{s.when}</p>
+            <p style="font-size:22px;margin-top:8px">{s.title}</p>
+            <p class="soft small" style="margin-top:8px">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section container" style="padding-bottom:24px">
+    <div class="panel row" style="align-items:center;justify-content:space-between">
+      <p class="h3" style="flex:1 1 420px">{w.cta}</p>
+      <a class="btn btn-primary" href={c.common.bookingUrl} rel="noopener">{c.common.checkDatesAirbnb}</a>
+    </div>
+  </section>
+</Base>

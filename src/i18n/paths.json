@@ -1,0 +1,6 @@
+{
+  "home": { "en": "/", "fi": "/fi" },
+  "haapsalu": { "en": "/haapsalu", "fi": "/fi/haapsalu" },
+  "gettingHere": { "en": "/getting-here", "fi": "/fi/matka-haapsaluun" },
+  "whatsOn": { "en": "/whats-on", "fi": "/fi/tapahtumat" }
+}

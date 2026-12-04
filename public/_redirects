@@ -2,6 +2,5 @@
 /blog/driving-to-haapsalu-parking  /getting-here  301!
 /blog/*  /haapsalu  301!
 /blog  /haapsalu  301!
-# Old DE/FI pages, until new translations exist
+# Old DE pages, until a German translation exists
 /de/*  /  302
-/fi/*  /  302

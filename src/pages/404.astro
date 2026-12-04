@@ -1,12 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { pathFor } from '../i18n';
 ---
-<Base title="Page not found | Sadama 26" path="/404" noindex>
+<Base lang="en" title="Page not found | Sadama 26" path="/404" noindex>
   <section class="container" style="padding:96px 0 48px">
     <div class="stack inset" style="max-width:720px;gap:20px">
       <h1 class="h1" style="font-size:clamp(44px,5vw,72px)">This page drifted out to sea.</h1>
       <p class="lead">The link may be from our old site. Try one of these instead.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="/">The apartment</a><a class="btn btn-secondary" href="/haapsalu">Haapsalu for two</a><a class="btn btn-secondary" href="/getting-here">Getting here</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href={pathFor('home', 'en')}>The apartment</a><a class="btn btn-secondary" href={pathFor('haapsalu', 'en')}>Haapsalu for two</a><a class="btn btn-secondary" href={pathFor('gettingHere', 'en')}>Getting here</a></div>
+    </div>
+    <div class="stack inset" lang="fi" style="max-width:720px;gap:16px;margin-top:56px;padding-top:32px;border-top:1px solid var(--c-line)">
+      <p class="h3">Sivu ajelehti merelle.</p>
+      <p class="muted">Linkki voi olla vanhalta sivustoltamme. Kokeilkaa jotakin näistä.</p>
+      <div class="btn-row"><a class="btn btn-secondary" href={pathFor('home', 'fi')}>Huoneisto</a><a class="btn btn-secondary" href={pathFor('haapsalu', 'fi')}>Haapsalu kahdelle</a><a class="btn btn-secondary" href={pathFor('gettingHere', 'fi')}>Matka Haapsaluun</a></div>
     </div>
   </section>
 </Base>

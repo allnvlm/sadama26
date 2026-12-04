@@ -1,10 +1,14 @@
 ---
-import { distances } from '../data/site';
+import { t, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const { distances } = t(lang);
 const rows = [...distances.walking, ...distances.further];
+// Keep "2,2 km" / "15 min" together; let the words around them wrap on narrow screens.
+const pieces = (v: string) => v.split(/(\d[\d.,]*\s(?:km|min|m|h)\b)/).filter(Boolean);
 ---
 <table class="dist">
-  <caption class="sr-only">Walking and travel times from Sadama 26</caption>
+  <caption class="sr-only">{distances.caption}</caption>
   <tbody>
-    {rows.map((r) => <tr><th scope="row">{r.place}</th><td>{r.value}</td></tr>)}
+    {rows.map((r) => <tr><th scope="row">{r.place}</th><td>{pieces(r.value).map((p) => (/^\d/.test(p) ? <span>{p}</span> : p))}</td></tr>)}
   </tbody>
 </table>

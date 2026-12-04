@@ -1,4 +1,5 @@
-import { site, listing, amenities, faq } from './site';
+import { site, listing, amenities } from './site';
+import { t, langs, pathFor, langMeta, type Lang } from '../i18n';
 
 export const websiteSchema = {
   '@context': 'https://schema.org',
@@ -6,10 +7,11 @@ export const websiteSchema = {
   '@id': `${site.url}/#website`,
   url: site.url,
   name: site.fullName,
-  inLanguage: 'en',
+  inLanguage: langs.map((l) => langMeta[l].htmlLang),
 };
 
-export function vacationRentalSchema(imageUrls: string[]) {
+export function vacationRentalSchema(lang: Lang, imageUrls: string[]) {
+  const c = t(lang);
   return {
     '@context': 'https://schema.org',
     '@type': 'VacationRental',
@@ -18,8 +20,8 @@ export function vacationRentalSchema(imageUrls: string[]) {
     name: site.fullName,
     alternateName: [site.name, site.altName],
     identifier: 'sadama26-haapsalu',
-    url: site.url,
-    description: site.defaultDescription,
+    url: new URL(pathFor('home', lang), site.url).href,
+    description: c.home.description,
     image: imageUrls,
     latitude: site.geo.lat,
     longitude: site.geo.lon,
@@ -58,8 +60,9 @@ export function vacationRentalSchema(imageUrls: string[]) {
   };
 }
 
-export const faqSchema = {
+export const faqSchema = (lang: Lang) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+  inLanguage: langMeta[lang].htmlLang,
+  mainEntity: t(lang).faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});

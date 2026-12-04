@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { faq } from '../data/site';
-const { limit, openFirst = true } = Astro.props as { limit?: number; openFirst?: boolean };
+import { t, type Lang } from '../i18n';
+const { lang, limit, openFirst = true } = Astro.props as { lang: Lang; limit?: number; openFirst?: boolean };
+const { faq } = t(lang);
 const items = limit ? faq.slice(0, limit) : faq;
 ---
 <div class="faq">

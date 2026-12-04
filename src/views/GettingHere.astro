@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, pathFor, alternatesFor, langMeta, type Lang } from '../i18n';
+import { keepUnits } from '../i18n/text';
+
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const g = c.gettingHere;
+const homePath = pathFor('home', lang);
+const path = pathFor('gettingHere', lang);
+
+const howTo = c.routes.map((r) => ({
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: r.howTo,
+  inLanguage: langMeta[lang].htmlLang,
+  step: r.steps.filter((s) => !s.alt).map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text })),
+}));
+---
+<Base
+  lang={lang}
+  title={g.title}
+  description={g.description}
+  path={path}
+  alternates={alternatesFor('gettingHere')}
+  jsonLd={howTo}
+  breadcrumbs={[{ name: 'Sadama 26', path: homePath }, { name: g.crumb, path }]}
+>
+  <section class="container" style="position:relative;padding-top:56px" aria-labelledby="h1">
+    <div class="blob blob-sky" aria-hidden="true" style="right:8%;top:40px;width:380px;height:380px"></div>
+    <ol class="crumbs inset" aria-label={c.common.breadcrumbLabel} style="position:relative"><li><a href={homePath}>Sadama 26</a></li><li aria-hidden="true">/</li><li aria-current="page">{g.crumb}</li></ol>
+    <div class="stack inset" style="position:relative;max-width:900px;gap:22px">
+      <h1 id="h1" class="h1" style="font-size:clamp(44px,5.4vw,76px)">{g.h1}</h1>
+      <p class="lead">{g.lead}</p>
+      <div class="btn-row" role="group" aria-label={g.jumpLabel}>
+        {c.routes.map((r) => <a class="btn btn-secondary" href={`#${r.id}`} style="min-height:44px;padding:0 18px;font-size:15px">{r.country}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container grid-auto" style="padding-top:72px;--min:560px" aria-label={g.routesLabel}>
+    {c.routes.map((r) => (
+      <article id={r.id} class="panel stack" style="gap:20px;padding:clamp(28px,3.4vw,48px)" aria-labelledby={`h-${r.id}`}>
+        <div class="route-head">
+          <div>
+            <span class={`chip tint-${r.tint}`}>{r.country}</span>
+            <h2 id={`h-${r.id}`} class="route-from">{r.fromLabel}</h2>
+          </div>
+          <p class="route-total"><span>{r.total}</span><span class="small muted">{r.totalNote}</span></p>
+        </div>
+        <ol class="route-steps">
+          {r.steps.map((s, i) => (
+            <li><span class={`step-n${s.alt ? ' alt' : ''}`} aria-hidden="true">{s.alt ? g.or : i + 1}</span><span><strong>{s.title}</strong> · {keepUnits(s.text)}</span></li>
+          ))}
+        </ol>
+      </article>
+    ))}
+  </section>
+
+  <section class="section container" style="padding-bottom:24px">
+    <div class="panel row" style="align-items:center;justify-content:space-between">
+      <p class="h3" style="flex:1 1 420px">{g.cta}</p>
+      <a class="btn btn-primary" href={c.common.bookingUrl} rel="noopener">{c.common.checkDatesAirbnb}</a>
+    </div>
+  </section>
+</Base>

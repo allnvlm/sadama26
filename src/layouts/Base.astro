@@ -3,38 +3,47 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { t, langMeta, defaultLang, type Lang, type Alternate } from '../i18n';
 
 interface Crumb { name: string; path: string }
 interface Props {
+  lang: Lang;
   title: string;
   description?: string;
   path: string;
+  /** The same page in every language, for hreflang and the language switch. */
+  alternates?: Alternate[];
   ogImage?: string;
   jsonLd?: object[];
   breadcrumbs?: Crumb[];
   noindex?: boolean;
 }
-const { title, description = site.defaultDescription, path, ogImage = '/images/og-sadama26.jpg', jsonLd = [], breadcrumbs, noindex = false } = Astro.props;
-const canonical = new URL(path, site.url).href;
-const ogUrl = new URL(ogImage, site.url).href;
+const { lang, title, description = site.defaultDescription, path, alternates = [], ogImage = '/images/og-sadama26.jpg', jsonLd = [], breadcrumbs, noindex = false } = Astro.props;
+const c = t(lang);
+const abs = (p: string) => new URL(p, site.url).href;
+const canonical = abs(path);
+const ogUrl = abs(ogImage);
+const xDefault = alternates.find((a) => a.lang === defaultLang);
 
 const graph: object[] = [...jsonLd];
 if (breadcrumbs?.length) {
   graph.push({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site.url).href })),
+    itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.path) })),
   });
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang={langMeta[lang].htmlLang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates.map((a) => <link rel="alternate" hreflang={langMeta[a.lang].htmlLang} href={abs(a.path)} />)}
+  {xDefault && <link rel="alternate" hreflang="x-default" href={abs(xDefault.path)} />}
   {noindex && <meta name="robots" content="noindex" />}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={site.fullName} />
@@ -44,21 +53,23 @@ if (breadcrumbs?.length) {
   <meta property="og:image" content={ogUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale" content={langMeta[lang].ogLocale} />
+  {alternates.filter((a) => a.lang !== lang).map((a) => <meta property="og:locale:alternate" content={langMeta[a.lang].ogLocale} />)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0030de" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/aino-headline.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/aino-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/aino-bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="sitemap" href="/sitemap-index.xml" />
   {graph.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph)} />}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <Header path={path} />
+  <a class="skip" href="#main">{c.common.skip}</a>
+  <Header path={path} lang={lang} alternates={alternates} />
   <main id="main">
     <slot />
   </main>
-  <Footer />
+  <Footer lang={lang} alternates={alternates} />
 </body>
 </html>

@@ -1,22 +1,25 @@
 ---
-import { site, nav } from '../data/site';
+import { site } from '../data/site';
+import { t, langMeta, type Lang, type Alternate } from '../i18n';
+const { lang, alternates = [] } = Astro.props as { lang: Lang; alternates?: Alternate[] };
+const c = t(lang);
 const year = new Date().getFullYear();
+const others = alternates.filter((a) => a.lang !== lang);
 ---
 <footer class="site-footer container">
   <div class="footer-cols inset">
     <div class="stack" style="gap:10px">
       <p style="font-family:var(--font-head);font-size:32px">Sadama 26</p>
-      <address>{site.altName} · {site.address.street}, {site.address.postalCode} {site.address.locality}<br />{site.address.region}, {site.address.countryName} · Hosted by {site.host.name} (EN, ET)</address>
+      <address>{site.altName} · {site.address.street}, {site.address.postalCode} {site.address.locality}<br />{c.footer.region}, {c.footer.country} · {c.footer.hostedBy}</address>
+      {others.map((a) => <p class="small"><a href={a.path} hreflang={langMeta[a.lang].htmlLang} lang={langMeta[a.lang].htmlLang}>{langMeta[a.lang].switchLabel}</a></p>)}
     </div>
-    <nav aria-label="Explore">
-      <p style="font-weight:700;margin-bottom:4px">Explore</p>
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <nav aria-label={c.footer.explore}>
+      <p style="font-weight:700;margin-bottom:4px">{c.footer.explore}</p>
+      {c.nav.map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>
-    <nav aria-label="Elsewhere">
-      <p style="font-weight:700;margin-bottom:4px">Elsewhere</p>
-      <a href={site.bookingUrl} rel="noopener">Airbnb listing ↗</a>
-      <a href={site.visitEstoniaListing} rel="noopener">Visit Estonia ↗</a>
-      <a href={site.visitHaapsalu} rel="noopener">Visit Haapsalu ↗</a>
+    <nav aria-label={c.footer.elsewhere}>
+      <p style="font-weight:700;margin-bottom:4px">{c.footer.elsewhere}</p>
+      {c.footer.links.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}
     </nav>
   </div>
   <p class="xsmall muted inset" style="margin-top:24px">© {year} Sadama 26.</p>

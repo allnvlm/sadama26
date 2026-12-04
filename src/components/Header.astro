@@ -1,19 +1,27 @@
 ---
-import { nav, site } from '../data/site';
-const { path } = Astro.props as { path: string };
+import { t, langMeta, type Lang, type Alternate } from '../i18n';
+const { path, lang, alternates = [] } = Astro.props as { path: string; lang: Lang; alternates?: Alternate[] };
+const c = t(lang);
 const isCurrent = (href: string) => !href.includes('#') && href === path;
+const home = c.nav[0].href.split('#')[0] || '/';
+const others = alternates.filter((a) => a.lang !== lang);
 ---
 <header class="site-header container">
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="/">
+  <nav class="nav" aria-label={c.common.navLabel}>
+    <a class="brand" href={home}>
       <span class="brand-name">Sadama 26</span>
-      <span class="brand-place">Haapsalu · Estonia</span>
+      <span class="brand-place">{c.common.brandPlace}</span>
     </a>
     <ul class="nav-links">
-      {nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      {c.nav.map((n) => <li><a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
     </ul>
     <div class="nav-actions">
-      <a class="btn btn-primary" href={site.bookingUrl} rel="noopener">Check dates</a>
+      {others.map((a) => (
+        <a class="lang-switch" href={a.path} hreflang={langMeta[a.lang].htmlLang} lang={langMeta[a.lang].htmlLang}>
+          <span class="lang-code" aria-hidden="true">{a.lang.toUpperCase()}</span>{langMeta[a.lang].switchLabel}
+        </a>
+      ))}
+      <a class="btn btn-primary" href={c.common.bookingUrl} rel="noopener">{c.common.checkDates}</a>
     </div>
   </nav>
 </header>
